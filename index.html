@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاراكينيو | مخبوزات ومشروبات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f2f5ea;--ink:#2a1230;--muted:#6b5a70;--line:#d9dcc9;--panel:#e7ecd8;
+  --gold:#f2a900;--gold-ink:#2a1230;--leaf:#5e8a3a;--plum:#2a1230;--on-plum:#f2f5ea;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c0c22;--ink:#f3eddc;--muted:#b9a7bd;--line:#43294b;--panel:#2a1432;--leaf:#9bc46b;--plum:#f2a900;--on-plum:#2a1230;}}
+:root[data-theme="dark"]{--bg:#1c0c22;--ink:#f3eddc;--muted:#b9a7bd;--line:#43294b;--panel:#2a1432;--leaf:#9bc46b;--plum:#f2a900;--on-plum:#2a1230;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:"Reem Kufi",serif;font-weight:700;font-size:26px;letter-spacing:.5px}
+.logo small{font-family:"Tajawal",sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-inline-start:8px}
+nav a{color:var(--ink);text-decoration:none;margin-inline-start:18px;font-weight:500}
+nav a:hover{color:var(--leaf)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:36px 0 56px}
+.hero h1{font-family:"Reem Kufi",serif;font-size:clamp(40px,8vw,84px);line-height:1.12;margin:0 0 16px;font-weight:700}
+.hero p{max-width:34ch;color:var(--muted);font-size:19px;margin:0 0 26px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 24px;border-radius:999px;background:var(--plum);color:var(--on-plum);text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-inline-start:10px}
+.btn:focus-visible,.tab:focus-visible,.add:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.disc{position:relative;aspect-ratio:1;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:clamp(90px,18vw,170px);box-shadow:inset 0 0 0 14px color-mix(in srgb,var(--gold) 70%,#fff)}
+.disc span:last-child{position:absolute;font-size:.42em;inset-inline-start:2%;bottom:6%;background:var(--bg);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center;border:4px solid var(--gold)}
+h2{font-family:"Reem Kufi",serif;font-size:clamp(28px,5vw,42px);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+section{padding:40px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-weight:500;cursor:pointer;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .info{flex:1;min-width:0}
+.item b{font-size:19px}
+.item .d{display:block;color:var(--muted);font-size:15px}
+.item .p{font-family:"Reem Kufi",serif;font-size:20px;white-space:nowrap}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);font-size:22px;font-weight:700;cursor:pointer}
+.add:active{transform:scale(.9)}
+.qty{min-width:22px;text-align:center;font-weight:700}
+.track{background:var(--panel);border-radius:28px;padding:30px 24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0 8px;position:relative}
+.step{text-align:center;position:relative;padding-top:48px;color:var(--muted);font-weight:500;font-size:15px}
+.step i{position:absolute;top:0;inset-inline:0;margin:auto;width:40px;height:40px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center;font-style:normal;transition:.4s}
+.step.on{color:var(--ink)}
+.step.on i{background:var(--gold);border-color:var(--gold)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar div{height:100%;width:0;background:var(--leaf);transition:width .6s}
+.eta{margin:14px 0 0;font-weight:700}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.feats div{border-top:4px solid var(--leaf);padding-top:12px}
+.feats h3{margin:0 0 4px;font-size:20px}
+.feats p{margin:0;color:var(--muted);font-size:15px}
+footer{padding:36px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+.cart{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none;z-index:5}
+.cart.show{display:block}
+.cart .in{max-width:640px;margin:0 auto;background:var(--plum);color:var(--on-plum);border-radius:999px;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.cart .btn{background:var(--gold);color:var(--gold-ink);padding:9px 20px}
+.hot{font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:1px 9px;margin-inline-start:8px;vertical-align:middle}
+.search{width:100%;font:inherit;padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);margin-bottom:14px}
+.search:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.boxsum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.boxsum b{font-family:"Reem Kufi",serif;font-size:22px}
+.loy{background:var(--plum);color:var(--on-plum);border-radius:28px;padding:26px}
+.loy h3{margin:0 0 6px;font-family:"Reem Kufi",serif;font-size:26px}
+.stars{display:flex;gap:8px;font-size:28px;margin:12px 0}
+.stars span{opacity:.35}.stars .f{opacity:1}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.revs blockquote{margin:0;border-inline-start:4px solid var(--gold);padding-inline-start:14px}
+.revs blockquote p{margin:0 0 6px}
+.revs cite{color:var(--muted);font-size:14px;font-style:normal}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:24px}
+.facts h3{margin:0 0 6px;font-size:20px}
+.facts p{margin:0;color:var(--muted);font-size:15px}
+.tools{display:flex;gap:8px}
+.tools button{font:inherit;font-weight:700;cursor:pointer;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.tools button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+html[lang=en] body{font-family:"DM Sans",system-ui,sans-serif}
+html[lang=en] :is(.logo,.hero h1,h2,.item .p,.boxsum b,.loy h3){font-family:"Fraunces",Georgia,serif}
+@media(max-width:720px){
+  .box,.revs,.facts{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding-top:16px}
+  .disc{max-width:260px;margin:0 auto;order:-1}
+  .feats{grid-template-columns:1fr}
+  nav a:not(.keep){display:none}
+  .btn.alt{margin:10px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">كاراكينيو<small>karakenyo</small></div>
+  <nav><a href="#menu">المنيو</a><a href="#box">ابني بوكسك</a><a href="#track">تتبع الطلب</a><a class="keep" href="#why">ليه كاراكينيو</a></nav><div class="tools"><button id="tl" aria-label="Language / اللغة">EN</button><button id="tt" aria-label="Theme">◐</button></div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>فرن الصبح،<br>وكوباية على مزاجك.</h1>
+    <p>مخبوزات طازة بتخرج من الفرن كل يوم، ومشروبات ساخنة وباردة تتعمل وقت ما تطلبها، وتوصلك لحد الباب.</p>
+    <a class="btn" href="#menu">اطلب من المنيو</a>
+    <a class="btn alt" href="#track">شوف تتبع الطلب</a>
+  </div>
+  <div class="disc" aria-hidden="true"><span>🥐</span><span>☕</span></div>
+</div>
+
+<section id="menu">
+  <h2>المنيو</h2>
+  <p class="sub">اختار اللي نفسك فيه وضيفه للطلب. الأسعار هنا تجريبية.</p>
+  <input class="search" id="q" type="search" placeholder="دوّر على صنف في القسم ده" aria-label="بحث في المنيو">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="list"></div>
+</section>
+
+<section id="track">
+  <div class="track">
+    <h2>تابع طلبك خطوة بخطوة</h2>
+    <p class="sub">من لحظة التأكيد لحد ما يوصلك، هتعرف طلبك فين وهيوصل امتى.</p>
+    <div class="steps" id="steps"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <b>ميعاد التوصيل</b>
+    <div class="chips" data-g="slot"><button aria-pressed="true">أول ما يجهز</button><button aria-pressed="false">12 – 2 ظهرًا</button><button aria-pressed="false">4 – 6 عصرًا</button><button aria-pressed="false">8 – 10 مساءً</button></div>
+    <b>طريقة الدفع</b>
+    <div class="chips" data-g="pay"><button aria-pressed="true">كاش عند الاستلام</button><button aria-pressed="false">كارت بنكي</button><button aria-pressed="false">محفظة إلكترونية</button></div>
+    <p class="eta" id="eta">اضغط على الزرار وشوف الطلب بيتحرك.</p>
+    <button class="btn" id="go" style="margin-top:14px">جرّب تتبع الطلب</button>
+  </div>
+</section>
+
+<section id="box">
+  <div class="box">
+    <div>
+      <h2>ابني بوكسك</h2>
+      <p class="sub">اختار 4 رولز من النكهات. البوكس بـ 200 ج.م، والنكهات المميزة بزيادة بسيطة، وتقدر تكرر نفس النكهة.</p>
+      <div class="chips" id="flv"></div>
+      <div class="boxsum"><b id="bn"></b><button class="btn" id="badd">ضيف البوكس للطلب</button><button class="btn alt" id="bclr" style="margin:0">امسح</button></div>
+    </div>
+    <div class="loy">
+      <h3>نقاط كاراكينيو</h3>
+      <p style="margin:0">كل طلب بيكمّل نجمة. بعد 5 طلبات، الطلب السادس عليه مشروب هدية.</p>
+      <div class="stars" aria-label="3 من 5 نجوم"><span class="f">★</span><span class="f">★</span><span class="f">★</span><span>★</span><span>★</span></div>
+      <p style="margin:0;font-weight:700">باقي طلبين وتاخد مشروبك الهدية.</p>
+    </div>
+  </div>
+</section>
+
+<section id="revs">
+  <h2>اللي بيقولوه عننا</h2>
+  <p class="sub">آراء تجريبية لشكل القسم، وهتتبدل بآراء العملاء الحقيقيين.</p>
+  <div class="revs">
+    <blockquote><p>الكرواسون طلع سخن ولسه بيدخن، وفرق كبير عن أي مخبز جربته.</p><cite>سارة، عميلة</cite></blockquote>
+    <blockquote><p>الطلب وصل في الميعاد اللي اخترته بالظبط، والتتبع كان واضح.</p><cite>محمد، عميل</cite></blockquote>
+    <blockquote><p>عملت بوكس هدية بنكهاتي، والتغليف كان شيك جدًا.</p><cite>نورهان، عميلة</cite></blockquote>
+  </div>
+</section>
+
+<section id="why">
+  <h2>اللي هيفرق معاك</h2>
+  <p class="sub">حاجات بسيطة بتخلي الطلب أسهل وأسرع.</p>
+  <div class="feats">
+    <div><h3>ميعاد توصيل محدد</h3><p>اختار الساعة اللي تناسبك، ومتستناش على الباب.</p></div>
+    <div><h3>بوكس على مزاجك</h3><p>اختار نكهاتك بنفسك واعمل بوكس خاص بيك أو للهدية.</p></div>
+    <div><h3>طلب مسبق</h3><p>احجز التورتة أو مخبوزات المناسبة قبلها بيوم وتتسلمها طازة.</p></div>
+    <div><h3>نقاط على كل طلب</h3><p>كل طلب بيجمعلك نقاط تتحول لمشروب أو مخبوزات مجانًا.</p></div>
+    <div><h3>دفع بالطريقة اللي تريحك</h3><p>كاش عند الاستلام، أو كارت، أو محفظة إلكترونية.</p></div>
+    <div><h3>إعادة الطلب بضغطة</h3><p>طلبك المفضل محفوظ وتكرره في ثانية.</p></div>
+  </div>
+</section>
+
+<div class="facts">
+  <div><h3>مواعيد العمل</h3><p>كل يوم من 8 الصبح لحد 12 بالليل. الجمعة من 1 الظهر.</p></div>
+  <div><h3>التوصيل</h3><p>داخل المدينة وما حواليها. رسوم التوصيل بتتحسب حسب المنطقة وبتظهر قبل التأكيد.</p></div>
+  <div><h3>الطلبات الخاصة</h3><p>تورت وبوكسات المناسبات بتتحجز قبلها بـ 24 ساعة. كلمنا على واتساب ونظبطها معاك.</p></div>
+</div>
+<footer>نسخة تجريبية لعرض الفكرة. الأسعار والصور والمنتجات النهائية تتحدد مع صاحب المكان.</footer>
+</div>
+
+<div class="cart" id="cart"><div class="in"><span id="sum"></span><button class="btn" id="order">أكّد الطلب</button></div></div>
+
+<script>
+var DATA={
+ "مخبوزات":[["كرواسون زبدة","طبقات هشة بزبدة حقيقية",45],["كرواسون بيستاشيو","محشي كريمة بيستاشيو",70],["رول قرفة كلاسيك","سخن وصوصه بعد الخَبز",60],["بريوش شوكولاتة","ناعم وبقلبه شوكولاتة",55],["فطيرة جبنة وزعتر","عجينة طازة من الصبح",40],["شريحة كيك ليمون","منعشة وخفيفة",65]],
+ "ساخن":[["إسبريسو","شوت مركز",40],["كابتشينو","رغوة كثيفة",65],["لاتيه","حليب مخفوق على قهوتك",70],["هوت شوكليت","شوكولاتة داكنة ذايبة",75],["شاي بالنعناع","ورق نعناع طازة",30]],
+ "بارد":[["آيس لاتيه","قهوة وحليب وتلج",80],["آيس سبانش لاتيه","حلو ومتوازن",90],["موهيتو فراولة","فراولة ونعناع وغازي",70],["ليمون نعناع","فريش وبارد",50],["فرابيه كراميل","كريمي مع صوص كراميل",95]],
+ "بوكسات":[["بوكس الصباح","2 كرواسون و2 لاتيه",260],["بوكس المزاج","4 رول قرفة مشكل",220],["بوكس العيلة","12 قطعة مخبوزات مشكلة",450]]
+};
+var cur="مخبوزات",cart={};
+var $=function(i){return document.getElementById(i)};
+function tabs(){var h="";Object.keys(DATA).forEach(function(k){h+='<button class="tab" role="tab" aria-selected="'+(k==cur)+'" data-k="'+k+'">'+k+'</button>'});$("tabs").innerHTML=h}
+function list(){var h="";DATA[cur].forEach(function(r,i){if(Q&&(r[0]+r[1]+(TT[r[0]]||"")+(TT[r[1]]||"")).toLowerCase().indexOf(Q.toLowerCase())<0)return;var id=cur+i,q=cart[id]?cart[id].q:0;
+ h+='<div class="item"><div class="info"><b>'+r[0]+'</b>'+(PO.indexOf(r[0])>-1?'<em class="hot">الأكثر طلبًا</em>':'')+'<span class="d">'+r[1]+'</span></div><span class="p">'+r[2]+' ج.م</span>'+
+ (q?'<button class="add" data-m="'+id+'" aria-label="إنقاص">−</button><span class="qty">'+q+'</span>':'')+
+ '<button class="add" data-a="'+id+'" aria-label="إضافة '+r[0]+'">+</button></div>'});$("list").innerHTML=h}
+function bar(){var n=0,t=0;for(var k in cart){n+=cart[k].q;t+=cart[k].q*cart[k].p}
+ $("cart").className="cart"+(n?" show":"");$("sum").textContent=n+" في الطلب • "+t+" ج.م"}
+$("tabs").onclick=function(e){var k=e.target.getAttribute("data-k");if(k){cur=k;tabs();list()}};
+$("list").onclick=function(e){var a=e.target.getAttribute("data-a"),m=e.target.getAttribute("data-m");
+ if(a){var i=+a.slice(cur.length),r=DATA[cur][i];cart[a]=cart[a]||{q:0,p:r[2]};cart[a].q++}
+ if(m){cart[m].q--;if(!cart[m].q)delete cart[m]}
+ if(a||m){list();bar()}};
+var names=["اتأكد الطلب","بيتخبز","خرج للتوصيل","وصل"],ic=["✓","🔥","🛵","🎉"],etas=["هيوصلك خلال 40 دقيقة","الفرن شغال على طلبك، باقي 30 دقيقة","المندوب في الطريق، باقي 10 دقايق","الطلب وصل. بالهنا والشفا!"],tm=null;
+(function(){var h="";names.forEach(function(n,i){h+='<div class="step" id="s'+i+'"><i>'+ic[i]+'</i>'+n+'</div>'});$("steps").innerHTML=h})();
+function setStep(n){for(var i=0;i<4;i++){$("s"+i).className="step"+(i<=n?" on":"")}
+ $("fill").style.width=((n+1)*25)+"%";$("eta").textContent=etas[n]}
+function run(){clearInterval(tm);var n=0;setStep(0);tm=setInterval(function(){n++;setStep(n);if(n>=3)clearInterval(tm)},1600)}
+$("go").onclick=run;
+$("order").onclick=function(){document.getElementById("track").scrollIntoView();run()};
+var PO=["كرواسون بيستاشيو","رول قرفة كلاسيك","آيس سبانش لاتيه","بوكس المزاج"],Q="";
+$("q").oninput=function(){Q=this.value.trim();list()};
+document.querySelectorAll(".chips[data-g]").forEach(function(g){g.onclick=function(e){var b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x==b)})}});
+var F=[["كلاسيك",0],["شوكولاتة",5],["كراميل بيكان",10],["لوتس",10],["بيستاشيو",10],["كيندر",15]],pick={};
+function fl(){var h="",n=0,t=200;F.forEach(function(f,i){var c=pick[i]||0;n+=c;t+=c*f[1];h+='<button data-f="'+i+'" aria-pressed="'+(c>0)+'">'+f[0]+(f[1]?' +'+f[1]:'')+(c?' ×'+c:'')+'</button>'});$("flv").innerHTML=h;$("bn").textContent="اخترت "+n+" من 4 • "+t+" ج.م";return[n,t]}
+$("flv").onclick=function(e){var i=e.target.getAttribute("data-f");if(i===null)return;var s=0;for(var k in pick)s+=pick[k];if(s<4){pick[i]=(pick[i]||0)+1}fl()};
+$("bclr").onclick=function(){pick={};fl()};
+$("badd").onclick=function(){var r=fl();if(r[0]<4){$("bn").textContent="كمّل لحد 4 رولز الأول ("+r[0]+" من 4)";return}cart["box"+Date.now()]={q:1,p:r[1]};bar();pick={};fl();$("bn").textContent="اتضاف البوكس للطلب"};
+fl();
+var lang="ar",TT={},P=[["ج.م","EGP"],["في الطلب","in order"],["اخترت","Picked"],["كمّل لحد 4 رولز الأول","Pick 4 rolls first"],["من 4","of 4"],["اتضاف البوكس للطلب","Box added to order"]];
+`المنيو|Menu
+ابني بوكسك|Build your box
+تتبع الطلب|Track order
+ليه كاراكينيو|Why Karakenyo
+كاراكينيو|Karakenyo
+karakenyo|bakery & drinks
+فرن الصبح،|Fresh from the oven,
+وكوباية على مزاجك.|and a cup made your way.
+مخبوزات طازة بتخرج من الفرن كل يوم، ومشروبات ساخنة وباردة تتعمل وقت ما تطلبها، وتوصلك لحد الباب.|Pastries baked fresh every day, hot and cold drinks made when you order, delivered to your door.
+اطلب من المنيو|Order from the menu
+شوف تتبع الطلب|See order tracking
+اختار اللي نفسك فيه وضيفه للطلب. الأسعار هنا تجريبية.|Pick what you like and add it to your order. Prices here are samples.
+مخبوزات|Bakery
+ساخن|Hot
+بارد|Cold
+بوكسات|Boxes
+تابع طلبك خطوة بخطوة|Follow your order step by step
+من لحظة التأكيد لحد ما يوصلك، هتعرف طلبك فين وهيوصل امتى.|From confirmation to your door, you will know where your order is and when it arrives.
+اتأكد الطلب|Confirmed
+بيتخبز|Baking
+خرج للتوصيل|Out for delivery
+وصل|Arrived
+ميعاد التوصيل|Delivery time
+أول ما يجهز|As soon as ready
+12 – 2 ظهرًا|12 – 2 PM
+4 – 6 عصرًا|4 – 6 PM
+8 – 10 مساءً|8 – 10 PM
+طريقة الدفع|Payment method
+كاش عند الاستلام|Cash on delivery
+كارت بنكي|Bank card
+محفظة إلكترونية|E-wallet
+اضغط على الزرار وشوف الطلب بيتحرك.|Press the button and watch the order move.
+هيوصلك خلال 40 دقيقة|Arriving in about 40 minutes
+الفرن شغال على طلبك، باقي 30 دقيقة|The oven is on your order, 30 minutes left
+المندوب في الطريق، باقي 10 دقايق|Your courier is on the way, 10 minutes left
+الطلب وصل. بالهنا والشفا!|Your order has arrived. Enjoy!
+جرّب تتبع الطلب|Try order tracking
+أكّد الطلب|Confirm order
+اللي هيفرق معاك|What makes the difference
+حاجات بسيطة بتخلي الطلب أسهل وأسرع.|Small things that make ordering easier and faster.
+ميعاد توصيل محدد|Set delivery time
+اختار الساعة اللي تناسبك، ومتستناش على الباب.|Choose the hour that suits you, no waiting at the door.
+بوكس على مزاجك|A box your way
+اختار نكهاتك بنفسك واعمل بوكس خاص بيك أو للهدية.|Pick your own flavors and make a box for yourself or as a gift.
+طلب مسبق|Pre-order
+احجز التورتة أو مخبوزات المناسبة قبلها بيوم وتتسلمها طازة.|Reserve a cake or event pastries a day ahead and get them fresh.
+نقاط على كل طلب|Points on every order
+كل طلب بيجمعلك نقاط تتحول لمشروب أو مخبوزات مجانًا.|Every order earns points you can turn into a free drink or pastry.
+دفع بالطريقة اللي تريحك|Pay the way you like
+كاش عند الاستلام، أو كارت، أو محفظة إلكترونية.|Cash on delivery, card, or e-wallet.
+إعادة الطلب بضغطة|Reorder in one tap
+طلبك المفضل محفوظ وتكرره في ثانية.|Your favorite order is saved and repeats in a second.
+اختار 4 رولز من النكهات. البوكس بـ 200 ج.م، والنكهات المميزة بزيادة بسيطة، وتقدر تكرر نفس النكهة.|Choose 4 rolls from the flavors. The box is 200 EGP, premium flavors cost a little extra, and you can repeat a flavor.
+ضيف البوكس للطلب|Add box to order
+امسح|Clear
+كلاسيك|Classic
+شوكولاتة|Chocolate
+كراميل بيكان|Caramel pecan
+لوتس|Lotus
+بيستاشيو|Pistachio
+كيندر|Kinder
+نقاط كاراكينيو|Karakenyo points
+كل طلب بيكمّل نجمة. بعد 5 طلبات، الطلب السادس عليه مشروب هدية.|Every order fills a star. After 5 orders, the sixth comes with a free drink.
+باقي طلبين وتاخد مشروبك الهدية.|Two more orders and your free drink is yours.
+اللي بيقولوه عنا|What people say
+آراء تجريبية لشكل القسم، وهتتبدل بآراء العملاء الحقيقيين.|Sample reviews to show the layout. They will be replaced with real customer reviews.
+الكرواسون طلع سخن ولسه بيدخن، وفرق كبير عن أي مخبز جربته.|The croissant came out hot and still steaming, a big difference from any bakery I tried.
+سارة، عميلة|Sara, customer
+الطلب وصل في الميعاد اللي اخترته بالظبط، والتتبع كان واضح.|The order arrived exactly at the time I chose, and tracking was clear.
+محمد، عميل|Mohamed, customer
+عملت بوكس هدية بنكهاتي، والتغليف كان شيك جدًا.|I made a gift box with my flavors, and the packaging was very classy.
+نورهان، عميلة|Nourhan, customer
+مواعيد العمل|Opening hours
+كل يوم من 8 الصبح لحد 12 بالليل. الجمعة من 1 الظهر.|Every day 8 AM to 12 midnight. Fridays from 1 PM.
+التوصيل|Delivery
+داخل المدينة وما حواليها. رسوم التوصيل بتتحسب حسب المنطقة وبتظهر قبل التأكيد.|Inside the city and nearby. Delivery fee depends on the area and shows before you confirm.
+الطلبات الخاصة|Special orders
+تورت وبوكسات المناسبات بتتحجز قبلها بـ 24 ساعة. كلمنا على واتساب ونظبطها معاك.|Cakes and event boxes are booked 24 hours ahead. Message us on WhatsApp and we will sort it out.
+نسخة تجريبية لعرض الفكرة. الأسعار والصور والمنتجات النهائية تتحدد مع صاحب المكان.|Demo version to present the idea. Final prices, photos and products are set with the owner.
+الأكثر طلبًا|Most ordered
+كرواسون زبدة|Butter croissant
+طبقات هشة بزبدة حقيقية|Flaky layers with real butter
+كرواسون بيستاشيو|Pistachio croissant
+محشي كريمة بيستاشيو|Filled with pistachio cream
+رول قرفة كلاسيك|Classic cinnamon roll
+سخن وصوصه بعد الخَبز|Warm, sauced after baking
+بريوش شوكولاتة|Chocolate brioche
+ناعم وبقلبه شوكولاتة|Soft with a chocolate center
+فطيرة جبنة وزعتر|Cheese and thyme pie
+عجينة طازة من الصبح|Dough made fresh each morning
+شريحة كيك ليمون|Lemon cake slice
+منعشة وخفيفة|Fresh and light
+إسبريسو|Espresso
+شوت مركز|A concentrated shot
+كابتشينو|Cappuccino
+رغوة كثيفة|Thick foam
+لاتيه|Latte
+حليب مخفوق على قهوتك|Steamed milk over your coffee
+هوت شوكليت|Hot chocolate
+شوكولاتة داكنة ذايبة|Melted dark chocolate
+شاي بالنعناع|Mint tea
+ورق نعناع طازة|Fresh mint leaves
+آيس لاتيه|Iced latte
+قهوة وحليب وتلج|Coffee, milk and ice
+آيس سبانش لاتيه|Iced Spanish latte
+حلو ومتوازن|Sweet and balanced
+موهيتو فراولة|Strawberry mojito
+فراولة ونعناع وغازي|Strawberry, mint and soda
+ليمون نعناع|Lemon mint
+فريش وبارد|Fresh and cold
+فرابيه كراميل|Caramel frappe
+كريمي مع صوص كراميل|Creamy with caramel sauce
+بوكس الصباح|Morning box
+2 كرواسون و2 لاتيه|2 croissants and 2 lattes
+بوكس المزاج|Mood box
+4 رول قرفة مشكل|4 assorted cinnamon rolls
+بوكس العيلة|Family box
+12 قطعة مخبوزات مشكلة|12 assorted pastries`.split("\n").forEach(function(l){var i=l.indexOf("|");TT[l.slice(0,i)]=l.slice(i+1)});
+F.forEach(function(f){P.push([f[0],TT[f[0]]])});
+var busy=0;
+function trs(s){return P.reduce(function(a,p){return a.split(p[0]).join(p[1])},s)}
+function tr(){var w=document.createTreeWalker(document.body,4),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(function(n){var t=n.parentNode.tagName;if(t=="SCRIPT"||t=="STYLE")return;if(n._o===undefined)n._o=n.nodeValue;var k=n._o.trim();n.nodeValue=lang=="en"?(TT[k]?n._o.replace(k,TT[k]):trs(n._o)):n._o})}
+new MutationObserver(function(){if(lang=="en"&&!busy){busy=1;setTimeout(function(){tr();busy=0},0)}}).observe(document.body,{childList:true,subtree:true});
+function setLang(l){lang=l;var d=document.documentElement;d.lang=l;d.dir=l=="ar"?"rtl":"ltr";$("q").placeholder=l=="ar"?"دوّر على صنف في القسم ده":"Search this section";$("tl").textContent=l=="ar"?"EN":"ع";document.title=l=="ar"?"كاراكينيو | مخبوزات ومشروبات":"Karakenyo | Bakery & Drinks";tr();try{localStorage.setItem("kk-l",l)}catch(e){}}
+function curTheme(){return document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
+$("tt").onclick=function(){var t=curTheme()=="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("kk-t",t)}catch(e){}};
+$("tl").onclick=function(){setLang(lang=="ar"?"en":"ar")};
+tabs();list();
+try{var st=localStorage.getItem("kk-t");if(st)document.documentElement.setAttribute("data-theme",st);if(localStorage.getItem("kk-l")=="en")setLang("en")}catch(e){}
+</script>
+</body>
+</html>
